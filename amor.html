@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: -apple-system, BlinkMacSystemFont, Arial;
+    }
+
+    .card {
+        background: white;
+        padding: 30px 25px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        text-align: center;
+        width: 90%;
+        max-width: 320px;
+    }
+
+    img {
+        width: 100px;
+        margin-bottom: 15px;
+    }
+
+    h2 {
+        margin-bottom: 25px;
+        color: #ff4d88;
+    }
+
+    button {
+        font-size: 20px;
+        padding: 12px 22px;
+        margin: 8px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        background: #ff6fa5;
+        color: white;
+        transition: transform 0.3s;
+    }
+
+    #si {
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVhSlJjRF1jFWKluzdT4ApD64a5JkijyNeDA&s">
+    <h2>¿Quieres ser mi San Valentín?</h2>
+
+    <button id="si" onclick="aceptar()">Sí ❤️</button>
+    <button id="no" onclick="noClick()">No 😞</button>
+</div>
+
+<script>
+    let escala = 1;
+    let caritas = ["😞", "😭", "😢", "😔", "🥺", "😩", "💔"];
+    let indice = 0;
+
+    function noClick() {
+        // Aumentar tamaño del botón Sí
+        escala += 0.2;
+        document.getElementById("si").style.transform = "scale(" + escala + ")";
+
+        // Cambiar carita triste
+        document.getElementById("no").innerText = "No " + caritas[indice];
+        indice = (indice + 1) % caritas.length;
+    }
+
+    function aceptar() {
+        alert("❤️ Sabía que dirías que sí \nTE AMO amorcito de mi vida ❤️");
+    }
+</script>
+
+</body>
+</html>
